@@ -1,7 +1,7 @@
 ---
 services:
   nginx-proxy:
-    build: .
+    build: nginx
     labels:
       - com.github.nginx-proxy.nginx
       - com.github.nginx-proxy.nginx-proxy.nginx
@@ -12,8 +12,8 @@ services:
       - nginx_conf:/etc/nginx/conf.d:ro
       - cert_data:/etc/nginx/certs:ro
       - html_data:/usr/share/nginx/html:ro
-      - ./vhost.d/default:/etc/nginx/vhost.d/default:ro
-      - ./maintenance:/usr/share/nginx/maintenance:ro
+      - ./nginx/vhost.d/default:/etc/nginx/vhost.d/default:ro
+      - ./nginx/maintenance:/usr/share/nginx/maintenance:ro
     networks:
       - default
       - nginx-bridge
@@ -30,7 +30,7 @@ services:
     volumes:
       - nginx_conf:/etc/nginx/conf.d:rw
       - cert_data:/etc/nginx/certs:ro
-      - ./vhost.d/default:/etc/nginx/vhost.d/default:ro
+      - ./nginx/vhost.d/default:/etc/nginx/vhost.d/default:ro
       - /var/run/docker.sock:/tmp/docker.sock:ro
     network_mode: none
     logging:

@@ -21,7 +21,19 @@ jobs:
       services:
         - docker
       script:
+        - 'connect() { curl -s -o /dev/null -w ''%{http_code}'' -H "Host: $1" http://localhost/; }'
         - docker compose up -d --build
+        - BASE=$(sed -n 's/^FROM //p' nginx/Dockerfile)
+        - docker run -d --network nginx-bridge -e VIRTUAL_HOST=ok.ci.test "$BASE"
+        - docker run -d --network nginx-bridge -e VIRTUAL_HOST=down.ci.test -e VIRTUAL_PORT=81 "$BASE"
+        - docker run -d --network nginx-bridge -e VIRTUAL_HOST=internal.ci.test -e NETWORK_ACCESS=internal "$BASE"
         - sleep 5
         - docker compose exec -T nginx-proxy head -1 /etc/nginx/conf.d/default.conf | grep '^# nginx-proxy'
         - docker compose exec -T nginx-proxy nginx -t
+        - test "$(connect ok.ci.test)" = 200
+        - test "$(connect down.ci.test)" = 502
+        - "curl -s -H 'Host: down.ci.test' http://localhost/ | grep -q '網站維護中'"
+        - test "$(connect internal.ci.test)" = 403
+        - test "$(connect unknown.ci.test)" = 503
+      after_failure:
+        - docker compose logs

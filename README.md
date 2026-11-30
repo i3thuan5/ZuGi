@@ -33,7 +33,7 @@ docker compose up -d --build
 
 #### 注意
 - `nginx-proxy-dockergen`負責產生動態設定，所以會影響nginx設定的環境變數（親像`ENABLE_HTTP2`、`TRUST_DOWNSTREAM_PROXY`），愛設佇`nginx-proxy-dockergen`。
-- ZuGi ê nginx設定（`client_max_body_size`等）佇`Dockerfile`，囥`/etc/nginx/zugi.d/`。
+- ZuGi ê nginx設定（`client_max_body_size`等）佇`nginx/Dockerfile`，囥`/etc/nginx/zugi.d/`。
 
 ### 維護頁面
 - 後端服務出現502的時，自動顯示「網站維護中」靜態頁面。
@@ -42,7 +42,7 @@ docker compose up -d --build
 #### 注意
 - 若是`/etc/nginx/vhost.d/`有某一个domain的專屬設定檔，彼个domain就袂讀`default`，愛家己加入去。
 - 後端家己回傳的502，嘛會換做維護頁面。
-- `vhost.d/default` ài hōo`nginx-proxy` kah `nginx-proxy-dockergen` 看。docker-gen若看bē tio̍h這个檔，就袂kā維護頁面加入去設定。
+- `nginx/vhost.d/default` ài hōo`nginx-proxy` kah `nginx-proxy-dockergen` 看。docker-gen若看bē tio̍h這个檔，就袂kā維護頁面加入去設定。
 
 ### 其他文件
 苗栗話用个virtual host，完整英文[文件](https://github.com/nginx-proxy/acme-companion#readme)。
