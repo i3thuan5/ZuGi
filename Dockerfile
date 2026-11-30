@@ -14,3 +14,5 @@ RUN mkdir -p /etc/nginx/zugi.d && { \
     } > /etc/nginx/zugi.d/my_proxy.conf \
     && sed -i 's|include /etc/nginx/conf.d/\*\.conf;|include /etc/nginx/zugi.d/*.conf; &|' /etc/nginx/nginx.conf \
     && grep -q 'include /etc/nginx/zugi.d/\*\.conf; include /etc/nginx/conf.d/\*\.conf;' /etc/nginx/nginx.conf
+
+COPY network_internal.conf /etc/nginx/network_internal.conf
