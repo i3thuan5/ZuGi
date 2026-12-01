@@ -21,7 +21,7 @@ jobs:
       services:
         - docker
       script:
-        - 'connect() { curl -s -o /dev/null -w ''%{http_code}'' -H "Host: $1" http://localhost/; }'
+        - 'connect() { curl -q -s -o /dev/null -w ''%{http_code}'' -H "Host: $1" http://localhost/; }'
         - docker compose up -d --build
         - BASE=$(sed -n 's/^FROM //p' nginx/Dockerfile)
         - docker run -d --network nginx-bridge -e VIRTUAL_HOST=ok.ci.test "$BASE"
@@ -32,7 +32,7 @@ jobs:
         - docker compose exec -T nginx-proxy nginx -t
         - test "$(connect ok.ci.test)" = 200
         - test "$(connect down.ci.test)" = 502
-        - "curl -s -H 'Host: down.ci.test' http://localhost/ | grep -q '網站維護中'"
+        - "curl -q -s -H 'Host: down.ci.test' http://localhost/ | grep -q 'Under Maintenance'"
         - test "$(connect internal.ci.test)" = 403
         - test "$(connect unknown.ci.test)" = 503
       after_failure:
