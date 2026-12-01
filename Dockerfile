@@ -1,4 +1,4 @@
-FROM nginxproxy/nginx-proxy:1.11.7-alpine@sha256:9c0aa55d7de61455a3b3f726cb2e0860b73ceb8733eaecf59edf71c42c5e67db
+FROM nginxproxy/nginx-proxy:1.11.8-alpine@sha256:d2223998c0d7556a7f1a7cddfca5acd181635e0aae4ea574540785cc304f81c9
 RUN { \
       echo 'server_tokens off;'; \
       echo 'client_max_body_size 1G;'; \
