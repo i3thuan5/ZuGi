@@ -1,0 +1,4 @@
+FROM nginxproxy/nginx-proxy:1.11.7-dockergen@sha256:96cea1f9730caf5c1426887d21e9c31f7a0a5163c76878abc5ae07e027e9ba42
+
+# template 用 exists 判斷欲 include 啥物 vhost.d 檔，docker-gen 愛看會著。
+COPY vhost.d/ /etc/nginx/vhost.d/

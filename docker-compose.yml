@@ -12,8 +12,6 @@ services:
       - nginx_conf:/etc/nginx/conf.d:ro
       - cert_data:/etc/nginx/certs:ro
       - html_data:/usr/share/nginx/html:ro
-      - ./nginx/vhost.d/default:/etc/nginx/vhost.d/default:ro
-      - ./nginx/maintenance:/usr/share/nginx/maintenance:ro
     networks:
       - default
       - nginx-bridge
@@ -24,13 +22,14 @@ services:
         max-file: "10"
     restart: always
   nginx-proxy-dockergen:
-    image: nginxproxy/nginx-proxy:1.11.7-dockergen@sha256:96cea1f9730caf5c1426887d21e9c31f7a0a5163c76878abc5ae07e027e9ba42
+    build:
+      context: nginx
+      dockerfile: Dockerfile.dockergen
     labels:
       - com.github.nginx-proxy.docker-gen
     volumes:
       - nginx_conf:/etc/nginx/conf.d:rw
       - cert_data:/etc/nginx/certs:ro
-      - ./nginx/vhost.d/default:/etc/nginx/vhost.d/default:ro
       - /var/run/docker.sock:/tmp/docker.sock:ro
     network_mode: none
     logging:
