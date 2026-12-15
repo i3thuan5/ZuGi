@@ -5,11 +5,12 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 echo "== $(basename "$0" .sh)"
 
 fail=0
-assertEqual() {  # assertEqual <預期> <實際> <說明>，參數順序綴 Python ê assertEqual
-  if [ "$2" = "$1" ]; then
-    echo "ok   $3"
+assert_equal() {  # assert_equal <預期> <實際> <說明>，參數順序綴 Python ê assertEqual
+  local expected=$1 actual=$2 message=$3
+  if [[ $actual == "$expected" ]]; then
+    echo "ok   $message"
   else
-    echo "FAIL $3：預期 '$1'，得著 '$2'"
+    echo "FAIL $message：預期 '$expected'，得著 '$actual'"
     fail=1
   fi
 }
@@ -17,11 +18,13 @@ assertEqual() {  # assertEqual <預期> <實際> <說明>，參數順序綴 Pyth
 # Travis 共 curl 重新定義做會 retry ê shell 函式，毋過干焦佇伊家己 ê shell。
 # 測試檔是另外 ê bash process，遮 ê curl 是 curl 本身。
 connect() {
-  curl -s -o /dev/null -w '%{http_code}' -H "Host: $1" http://localhost/
+  local host=$1
+  curl -s -o /dev/null -w '%{http_code}' -H "Host: $host" http://localhost/
 }
 upload_2MB() {  # POST 2MB
+  local host=$1
   head -c 2097152 /dev/zero |
-    curl -s -o /dev/null -w '%{http_code}' -H "Host: $1" --data-binary @- http://localhost/
+    curl -s -o /dev/null -w '%{http_code}' -H "Host: $host" --data-binary @- http://localhost/
 }
 
 # 測試後端攏有 label zugi-ci-test。測試檔一个一个走，remove_app_backends 刣著 ê 就是這馬這个檔 ê。

@@ -5,13 +5,13 @@
 
 echo 'client_max_body_size 10m;' > nginx/vhost.d/large.ci.test_location
 docker compose up -d --build
-assertEqual 0 $? "加 large.ci.test_location 了後 build 愛成功"
+assert_equal 0 $? "加 large.ci.test_location 了後 build 愛成功"
 create_app_backend -e VIRTUAL_HOST=ok.ci.test
 create_app_backend -e VIRTUAL_HOST=large.ci.test
 sleep 5
 
-assertEqual 413 "$(upload_2MB ok.ci.test)" "ok.ci.test POST 2MB（預設 1m）"
-assertEqual 200 "$(upload_2MB large.ci.test)" "large.ci.test POST 2MB"
+assert_equal 413 "$(upload_2MB ok.ci.test)" "ok.ci.test POST 2MB（預設 1m）"
+assert_equal 200 "$(upload_2MB large.ci.test)" "large.ci.test POST 2MB"
 
 remove_app_backends
 rm -f nginx/vhost.d/large.ci.test_location

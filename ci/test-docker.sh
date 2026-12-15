@@ -16,7 +16,7 @@ bash ci/tests/generated-conf.sh || fail=1
 bash ci/tests/body-size.sh || fail=1
 
 # log 愛佇 down 進前印；測試後端接佇 nginx-bridge，愛先清，compose down tsiah 刣會掉這个網路
-[ "$fail" = 0 ] || docker compose logs
+[[ $fail == 0 ]] || docker compose logs
 remove_app_backends
 docker compose down
 

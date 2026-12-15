@@ -5,9 +5,9 @@
 create_app_backend -e VIRTUAL_HOST=down.ci.test -e VIRTUAL_PORT=81
 sleep 5
 
-assertEqual 502 "$(connect down.ci.test)" "down.ci.test"
+assert_equal 502 "$(connect down.ci.test)" "down.ci.test"
 curl -s -H 'Host: down.ci.test' http://localhost/ | grep -q 'Under Maintenance'
-assertEqual 0 $? "down.ci.test 應該是維護頁面，毋過毋是"
+assert_equal 0 $? "down.ci.test 應該是維護頁面，毋過毋是"
 
 remove_app_backends
 exit $fail
