@@ -15,8 +15,6 @@ assert_equal() {  # assert_equal <預期> <實際> <說明>，參數順序綴 Py
   fi
 }
 
-# Travis 共 curl 重新定義做會 retry ê shell 函式，毋過干焦佇伊家己 ê shell。
-# 測試檔是另外 ê bash process，遮 ê curl 是 curl 本身。
 connect() {
   local host=$1
   curl -s -o /dev/null -w '%{http_code}' -H "Host: $host" http://localhost/
