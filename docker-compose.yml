@@ -13,7 +13,6 @@ services:
       - cert_data:/etc/nginx/certs:ro
       - html_data:/usr/share/nginx/html:ro
     networks:
-      - default
       - nginx-bridge
     logging:
       driver: "json-file"

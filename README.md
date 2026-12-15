@@ -29,7 +29,7 @@ docker compose up -d --build
 - `nginx-proxy`：官方nginx，對外開80、443。無掛Docker socket。
 - `nginx-proxy-dockergen`：[docker-gen](https://github.com/nginx-proxy/nginx-proxy/blob/main/docs/README.md#separate-containers)，看Docker事件產生nginx設定，通知`nginx-proxy` reload。
 - `nginx-proxy-acme`：acme-companion，簽SSL憑證。
-- Docker socket kan-na `nginx-proxy-dockergen` 佮 `nginx-proxy-acme`有連，攏是唯讀，而且無連對外網路。
+- Kan-na `nginx-proxy-dockergen` 佮 `nginx-proxy-acme`有連 Docker socket，攏是唯讀。而且這 2 container bē hōo 外口直接連。
 
 #### 注意
 - `nginx-proxy-dockergen`負責產生動態設定，所以會影響nginx設定的環境變數（親像`ENABLE_HTTP2`、`TRUST_DOWNSTREAM_PROXY`），愛設佇`nginx-proxy-dockergen`。
