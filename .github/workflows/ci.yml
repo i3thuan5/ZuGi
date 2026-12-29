@@ -1,0 +1,35 @@
+---
+name: CI
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  yamllint:
+    name: Check YAML format
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: pipx run yamllint .
+
+  vhost-filenames:
+    name: Check vhost.d filenames
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+      # nginx/vhost.d 干焦會使用 default 佮 <domain>_location，有其他檔名就印出來、失敗
+      - run: |
+          ! ls -A nginx/vhost.d | grep -v -x -e default -e '.*_location'
+
+  test-docker:
+    name: Test docker
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash ci/test-docker.sh

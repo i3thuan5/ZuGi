@@ -1,9 +1,9 @@
 ---
 os: linux
-dist: jammy
+dist: noble
 language: python
 python:
-  - '3.10'
+  - '3.12'
 before_install:
   - pip install --upgrade pip setuptools
 branches:
@@ -17,10 +17,12 @@ jobs:
         - pip install yamllint
       script:
         - yamllint .
+    - name: Check vhost.d filenames
+      script:
+        # nginx/vhost.d 干焦會使用 default 佮 <domain>_location，有其他檔名就印出來、失敗
+        - '! ls -A nginx/vhost.d | grep -v -x -e default -e ".*_location"'
     - name: test docker
       services:
         - docker
       script:
-        - docker-compose up -d --build
-        - sleep 3
-        - curl localhost/
+        - bash ci/test-docker.sh
