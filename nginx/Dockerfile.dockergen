@@ -2,3 +2,6 @@ FROM nginxproxy/nginx-proxy:1.11.9-dockergen@sha256:1b9cb3319d43e11fd0832fe2cda7
 
 # template 用 exists 判斷欲 include 啥物 vhost.d 檔，docker-gen 愛看會著。
 COPY vhost.d/ /etc/nginx/vhost.d/
+
+# template 用這个檔案ê有無來決定預設 server ê維護頁。頁面由 nginx 提供。
+RUN touch /usr/share/nginx/html/errors/50x.html

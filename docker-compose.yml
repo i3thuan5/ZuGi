@@ -11,7 +11,7 @@ services:
     volumes:
       - nginx_conf:/etc/nginx/conf.d:ro
       - cert_data:/etc/nginx/certs:ro
-      - html_data:/usr/share/nginx/html:ro
+      - html_data:/var/lib/zugi-acme:ro
     networks:
       - nginx-bridge
     logging:
