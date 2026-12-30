@@ -15,14 +15,14 @@ jobs:
     name: Check YAML format
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: pipx run yamllint .
 
   vhost-filenames:
     name: Check vhost.d filenames
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # nginx/vhost.d 干焦會使用 default 佮 <domain>_location，有其他檔名就印出來、失敗
       - run: |
           ! ls -A nginx/vhost.d | grep -v -x -e default -e '.*_location'
@@ -31,7 +31,7 @@ jobs:
     name: Test docker
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # 有 ê runner 家己佔 443，docker 會 bind 袂著；測試干焦用 80，所以提掉
       - run: sed -i '/"443:443"/d' docker-compose.yml
       - run: bash ci/test-docker.sh
