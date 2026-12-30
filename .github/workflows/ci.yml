@@ -32,4 +32,6 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
+      # 有 ê runner 家己佔 443，docker 會 bind 袂著；測試干焦用 80，所以提掉
+      - run: sed -i '/"443:443"/d' docker-compose.yml
       - run: bash ci/test-docker.sh
