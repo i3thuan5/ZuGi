@@ -2,7 +2,8 @@
 用nginx-proxy个docker管理virtual host。
 
 ## 用法
-```
+
+```bash
 docker compose up -d --build
 ```
 
