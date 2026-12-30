@@ -14,6 +14,7 @@ COPY network_internal.conf /etc/nginx/network_internal.conf
 
 # 保留 image 內的維護頁，ACME challenge 讀原本的 html_data volume。
 RUN mkdir -p /usr/share/nginx/html/errors \
-    && sed 's/ (502)/ (503)/' /usr/share/nginx/maintenance/index.html \
+    && sed 's/ (502)/ (503)/g' /usr/share/nginx/maintenance/index.html \
         > /usr/share/nginx/html/errors/50x.html \
+    && grep -qF '網站維護中 (503)' /usr/share/nginx/html/errors/50x.html \
     && ln -s /var/lib/zugi-acme/.well-known /usr/share/nginx/html/.well-known
