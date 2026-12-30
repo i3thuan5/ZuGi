@@ -38,13 +38,15 @@ docker compose up -d --build
 - `client_max_body_size`無設全域，用nginx預設1m。需要較大ê domain，看[個別 domain 調整上傳大細](#個別-domain-調整上傳大細)。
 
 ### 維護頁面
-- 後端服務出現502的時，自動顯示「網站維護中」靜態頁面。
-- HTTP狀態碼猶原是502，予搜尋引擎佮監控工具知影這是暫時性的問題。
+- 後端服務出現 502 的時，自動顯示「網站維護中 (502)」。
+- 容器停去、網域無對應的 virtual host 時，HTTP 會顯示「網站維護中 (503)」，狀態碼猶原是 503。
+- HTTP 狀態碼猶原是原本的 502 抑是 503，予搜尋引擎佮監控工具知影這是暫時性的問題。
 
 #### 注意
 - `nginx/vhost.d/` kan-na會使用`default`佮`<domain>_location`。`vhost.d/<domain>`會取代`default`，彼个domain就無維護頁面。
 - 後端家己回傳的502，嘛會換做維護頁面。
 - `nginx/Dockerfile` kah `nginx/Dockerfile.dockergen` 攏會 COPY `nginx/vhost.d/`。docker-gen若看bē tio̍h這个目錄，就袂kā維護頁面、個別domain ê設定加入去。
+- 503 頁面佇 build 時用同一份維護頁產生。`html_data` 猶原會保存原本的 ACME challenge 檔案。
 
 ### 個別 domain 調整上傳大細
 
